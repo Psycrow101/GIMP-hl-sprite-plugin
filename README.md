@@ -8,9 +8,9 @@ GIMP plugin that allows you to import and export sprites from a Half-Life game. 
 For GIMP 2.10, use the [gimp-2.10](https://github.com/Psycrow101/GIMP-hl-sprite-plugin/tree/gimp-2.10) branch.
 
 ## Installation
-Download and extract the `file-spr` folder to GIMP's `plug-ins` folder:
-	**Windows**: `C:\Users\<USERNAME>\AppData\Roaming\GIMP\3.2\plug-ins`
-	**Linux**: `/home/<USERNAME>/.config/GIMP/3.2/plug-ins`
+Download and extract the `file-spr` folder to GIMP's `plug-ins` folder:<br>
+	**Windows**: `C:\Users\<USERNAME>\AppData\Roaming\GIMP\3.2\plug-ins`<br>
+	**Linux**: `/home/<USERNAME>/.config/GIMP/3.2/plug-ins`<br>
 	**macOS**: `/Users/<USERNAME>/Library/Application Support/GIMP/3.2/plug-ins`
 
 *If you can’t locate the `plug-ins` folder, open GIMP and go to Edit > Preferences > Folders > Plug-Ins and use one of the listed folders.*

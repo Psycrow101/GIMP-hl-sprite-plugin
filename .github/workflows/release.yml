@@ -1,0 +1,44 @@
+name: Prepare release archives
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout master
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          path: master
+
+      - name: Checkout gimp-2.10
+        uses: actions/checkout@v4
+        with:
+          ref: gimp-2.10
+          path: gimp-2.10
+
+      - name: Create archives
+        run: |
+          mkdir -p dist
+          chmod +x master/file-spr/file-spr.py gimp-2.10/file-spr/file-spr.py
+          (cd master && zip -r ../dist/gimp3.2.8-file-spr.zip file-spr)
+          (cd gimp-2.10 && zip -r ../dist/gimp2.10-file-spr.zip file-spr)
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-archives
+          path: dist/*.zip
+
+      - name: Upload assets to release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" dist/*.zip --clobber
